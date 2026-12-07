@@ -24,7 +24,21 @@
 </ul>
 
 <h2>What stays on your device</h2>
-<p>To check your security, the apps read settings and facts about the device they run on, such as whether a passcode is set, the operating system version, signs of tampering, network proxies and, on Mac, installed software and system protections. They store the results, your own ticks for settings that can't be read, and a tamper-evident evidence log. All of it is kept on your device, in the app's own storage and in your device's Keychain. Uninstalling the app removes it, except Keychain items, which your device keeps until you reset it.</p>
+<p>To check your security, the apps read settings and facts about the device they run on, such as whether a passcode is set, the operating system version, signs of tampering, network proxies and, on Mac, installed software and system protections. They store the results, your own ticks for settings that can't be read, and a tamper-evident evidence log. All of it is kept on your device, in the app's own storage and in your device's Keychain.</p>
+
+<h3>Checking an iPhone or iPad backup on Mac</h3>
+<p>If you start a backup check in Blockade for Mac, it opens the iPhone or iPad backups that Finder saved on that Mac and reads the parts where traces of known spyware can show up: network activity records, Safari browsing history, the accounts the device looked up for iMessage and FaceTime, installed configuration profiles and the backup's file list. It compares them on the Mac with published spyware indicators. Only matches are kept in the results; the history and records themselves aren't copied or sent anywhere. Encrypted backups can't be read without their password, and Blockade doesn't ask for it.</p>
+
+<h3 id="remove">Removing what the apps keep</h3>
+<p><strong>iPhone and iPad:</strong> deleting the app removes its results and settings. Keychain items, such as the evidence log's anchor, stay until you erase the device.</p>
+<p><strong>Mac:</strong> moving an app to the Trash doesn't remove its data. To remove everything:</p>
+<ol>
+  <li>In Blockade for Mac, restore anything you still want from the Vault, and turn off the daily check if you set it up.</li>
+  <li>Quit the apps and move them to the Trash.</li>
+  <li>In Finder, choose Go, then Go to Folder, and delete these folders if they exist: <code>~/Library/Application Support/AegisX</code> (Blockade for Mac: results, evidence log, reports and Vault) and <code>~/Library/Application Support/AegisFleet</code> (Blockade Fleet).</li>
+  <li>Delete <code>~/Library/LaunchAgents/com.aegisx.audit.plist</code> if it's still there.</li>
+  <li>Optionally, open Keychain Access, search for <code>com.aegisx</code>, and delete the items it finds.</li>
+</ol>
 
 <h2>Permissions you may be asked for</h2>
 <table>
@@ -34,7 +48,7 @@
     <tr><td>Notifications</td><td>To tell you when a result changes</td><td>Created on the device</td></tr>
     <tr><td>Local Network (Mac, Fleet)</td><td>To find the devices on your own network</td><td>Fleet scans only after you choose how, and only your private network</td></tr>
     <tr><td>Location (Fleet)</td><td>macOS shows Wi-Fi network names only to apps with Location access</td><td>Used to spot fake copies of your Wi-Fi. Fleet never reads or stores your location</td></tr>
-    <tr><td>Full Disk Access (Mac, optional)</td><td>To check protections that macOS keeps behind this permission</td><td>Read on the Mac only</td></tr>
+    <tr><td>Full Disk Access (Mac, optional)</td><td>To check protections that macOS keeps behind this permission, and to open iPhone and iPad backups when you start a backup check</td><td>Read on the Mac only</td></tr>
   </tbody>
 </table>
 
@@ -60,14 +74,14 @@
   <li>We don't sell, rent or share personal data, because we don't collect it.</li>
   <li>We don't track you across apps or websites.</li>
   <li>We don't use your data to train anything.</li>
-  <li>The apps can't read other apps' data, your messages or your browsing, and don't try to.</li>
+  <li>The iPhone and iPad app can't read other apps' data, your messages or your browsing, and doesn't try to. On Mac, browsing history is read only from an iPhone or iPad backup, and only when you start a backup check, as described above.</li>
 </ul>
 
 <h2>Children</h2>
 <p>Blockade isn't directed at children under 13 and collects no data from anyone, including children.</p>
 
 <h2>Your rights</h2>
-<p>Because we hold no data about you, there's nothing for us to access, correct or delete. Everything the apps keep is on your device, and you can delete it by removing the app or using the app's own delete options. If you write to us, we use your message only to answer it and delete it when we're done.</p>
+<p>Because we hold no data about you, there's nothing for us to access, correct or delete. Everything the apps keep is on your device, and you can delete it with the app's own delete options or as described under <a href="#remove">Removing what the apps keep</a>. If you write to us, we use your message only to answer it and delete it when we're done.</p>
 
 <h2>Changes</h2>
 <p>If a future version collects any data, for example if optional account sign-in is turned on, we'll update this policy and the App Store privacy answers before that version is released. The date at the top shows the latest change.</p>
